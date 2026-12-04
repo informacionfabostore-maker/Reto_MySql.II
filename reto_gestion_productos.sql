@@ -32,3 +32,17 @@ END $$
 DELIMITER ;
 
 CALL sp_actualizar_precio(1, 50000);
+
+
+-- 3. Listar productos con stock menor al valor que se pasa
+DELIMITER $$
+CREATE PROCEDURE sp_stock_bajo(
+    IN p_valor INT
+)
+BEGIN
+    SELECT * FROM productos
+    WHERE stock < p_valor;
+END $$
+DELIMITER ;
+
+CALL sp_stock_bajo(10);
