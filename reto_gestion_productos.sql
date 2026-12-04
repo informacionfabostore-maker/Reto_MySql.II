@@ -16,3 +16,19 @@ END $$
 DELIMITER ;
 
 CALL sp_insertar_producto('Camiseta', 45000, 20);
+
+
+-- 2. Actualizar el precio de un producto por su id
+DELIMITER $$
+CREATE PROCEDURE sp_actualizar_precio(
+    IN p_id INT,
+    IN p_precio DECIMAL(10,2)
+)
+BEGIN
+    UPDATE productos
+    SET precio = p_precio
+    WHERE id = p_id;
+END $$
+DELIMITER ;
+
+CALL sp_actualizar_precio(1, 50000);
